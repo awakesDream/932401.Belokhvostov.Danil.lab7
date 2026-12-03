@@ -60,7 +60,7 @@ node src/app.js
 При первом запуске модуль src/db.js автоматически создаст файл базы данных products.db в корне проекта и инициализирует таблицу products.
 
 ## API эндпоинты
-Базовый URL : http://localhost:3000/api/products.
+Базовый URL : http://localhost:3001/api/products.
 
 # 1. Получить список товаров — GET /api/products
 
@@ -171,43 +171,43 @@ node src/app.js
 ## Проверка запросов в PowerShell
 Пока сервер запущен в одном терминале, откройте второй терминал PowerShell в папке проекта и выполните проверки:
 # 1. Создание товаров (ожидается 201)
-Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/products" -ContentType "application/json" -Body '{"name":"Ноутбук","price":75000.5,"stock":10}'
-Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/products" -ContentType "application/json" -Body '{"name":"Мышка","price":1500,"stock":50}'
-Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/products" -ContentType "application/json" -Body '{"name":"Коврик","price":300,"stock":100}'
+Invoke-RestMethod -Method Post -Uri "http://localhost:3001/api/products" -ContentType "application/json" -Body '{"name":"Ноутбук","price":75000.5,"stock":10}'
+Invoke-RestMethod -Method Post -Uri "http://localhost:3001/api/products" -ContentType "application/json" -Body '{"name":"Мышка","price":1500,"stock":50}'
+Invoke-RestMethod -Method Post -Uri "http://localhost:3001/api/products" -ContentType "application/json" -Body '{"name":"Коврик","price":300,"stock":100}'
 
 # 2. Пустой name (ожидается 400)
-try { Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/products" -ContentType "application/json" -Body '{"name":"   ","price":10,"stock":1}' } catch { $_.Exception.Response.StatusCode.value__;$_.ErrorDetails.Message }
+try { Invoke-RestMethod -Method Post -Uri "http://localhost:3001/api/products" -ContentType "application/json" -Body '{"name":"   ","price":10,"stock":1}' } catch { $_.Exception.Response.StatusCode.value__;$_.ErrorDetails.Message }
 
 # 3. Отрицательная цена (ожидается 400)
-try { Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/products" -ContentType "application/json" -Body '{"name":"X","price":-5,"stock":1}' } catch { $_.Exception.Response.StatusCode.value__;$_.ErrorDetails.Message }
+try { Invoke-RestMethod -Method Post -Uri "http://localhost:3001/api/products" -ContentType "application/json" -Body '{"name":"X","price":-5,"stock":1}' } catch { $_.Exception.Response.StatusCode.value__;$_.ErrorDetails.Message }
 
 # 4. Отрицательный stock (ожидается 400)
-try { Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/products" -ContentType "application/json" -Body '{"name":"X","price":10,"stock":-1}' } catch { $_.Exception.Response.StatusCode.value__;$_.ErrorDetails.Message }
+try { Invoke-RestMethod -Method Post -Uri "http://localhost:3001/api/products" -ContentType "application/json" -Body '{"name":"X","price":10,"stock":-1}' } catch { $_.Exception.Response.StatusCode.value__;$_.ErrorDetails.Message }
 
 # 5. Получение списка товаров (ожидается 200)
-Invoke-RestMethod -Method Get -Uri "http://localhost:3000/api/products"
+Invoke-RestMethod -Method Get -Uri "http://localhost:3001/api/products"
 
 # 6. Фильтрация по цене (ожидается 200, только «Мышка» и «Коврик»)
-Invoke-RestMethod -Method Get -Uri "http://localhost:3000/api/products?minPrice=300&maxPrice=2000"
+Invoke-RestMethod -Method Get -Uri "http://localhost:3001/api/products?minPrice=300&maxPrice=2000"
 
 # 7. Некорректный minPrice (ожидается 400)
-try { Invoke-RestMethod -Method Get -Uri "http://localhost:3000/api/products?minPrice=abc" } catch { $_.Exception.Response.StatusCode.value__ }
+try { Invoke-RestMethod -Method Get -Uri "http://localhost:3001/api/products?minPrice=abc" } catch { $_.Exception.Response.StatusCode.value__ }
 
 # 8. PATCH — изменить только stock (ожидается 200)
-Invoke-RestMethod -Method Patch -Uri "http://localhost:3000/api/products/2" -ContentType "application/json" -Body '{"stock":77}'
+Invoke-RestMethod -Method Patch -Uri "http://localhost:3001/api/products/2" -ContentType "application/json" -Body '{"stock":77}'
 
 # 9. PATCH — попытка изменить name (ожидается 400)
-try { Invoke-RestMethod -Method Patch -Uri "http://localhost:3000/api/products/2" -ContentType "application/json" -Body '{"name":"Новое имя"}' } catch { $_.Exception.Response.StatusCode.value__;$_.ErrorDetails.Message }
+try { Invoke-RestMethod -Method Patch -Uri "http://localhost:3001/api/products/2" -ContentType "application/json" -Body '{"name":"Новое имя"}' } catch { $_.Exception.Response.StatusCode.value__;$_.ErrorDetails.Message }
 
 # 10. PATCH — отрицательный stock (ожидается 400)
-try { Invoke-RestMethod -Method Patch -Uri "http://localhost:3000/api/products/2" -ContentType "application/json" -Body '{"stock":-1}' } catch { $_.Exception.Response.StatusCode.value__;$_.ErrorDetails.Message }
+try { Invoke-RestMethod -Method Patch -Uri "http://localhost:3001/api/products/2" -ContentType "application/json" -Body '{"stock":-1}' } catch { $_.Exception.Response.StatusCode.value__;$_.ErrorDetails.Message }
 
 # 11. Несуществующий ID (ожидается 404)
-try { Invoke-RestMethod -Method Patch -Uri "http://localhost:3000/api/products/99999" -ContentType "application/json" -Body '{"stock":1}' } catch { $_.Exception.Response.StatusCode.value__ }
-try { Invoke-RestMethod -Method Delete -Uri "http://localhost:3000/api/products/99999" } catch { $_.Exception.Response.StatusCode.value__ }
+try { Invoke-RestMethod -Method Patch -Uri "http://localhost:3001/api/products/99999" -ContentType "application/json" -Body '{"stock":1}' } catch { $_.Exception.Response.StatusCode.value__ }
+try { Invoke-RestMethod -Method Delete -Uri "http://localhost:3001/api/products/99999" } catch { $_.Exception.Response.StatusCode.value__ }
 
 # 12. Удаление товара (ожидается 200)
-Invoke-RestMethod -Method Delete -Uri "http://localhost:3000/api/products/3"
+Invoke-RestMethod -Method Delete -Uri "http://localhost:3001/api/products/3"
 
 ## Остановка и сброс базы данных
 - Остановка сервера: нажмите Ctrl + C в терминале, где запущен node src/app.js.
